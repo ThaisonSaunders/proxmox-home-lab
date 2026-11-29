@@ -11,9 +11,39 @@ This host is the base for every later part of the Secure and Private Setup serie
 
 | Item | Value |
 |---|---|
-| Hardware | Beelink Mini S12, Intel N100 (4 cores), 8 GB RAM, 256 GB NVMe SSD |
+| Hardware | Beelink Mini S12, Intel N95 (4 cores), 8 GB RAM, 256 GB NVMe SSD |
 | Hypervisor | Proxmox VE 9.3-1, ext4 on LVM |
 | Management | Headless: web UI (port 8006) and SSH only |
+
+## Current host state
+```mermaid
+flowchart LR
+    A["Internet"] --> B["Router"]
+    B --> C["Proxmox VE 9.3 host"]
+    C -.-> D["Part 1: Pi-hole (planned)"]
+    C -.-> E["Later: Wazuh SIEM (planned)"]
+```
+Solid lines are running today. Dotted lines are planned.
+
+The host is a Beelink Mini S12 with 4 x Intel N95 (1 socket), 7.54 GiB RAM, and EFI boot. Repositories are set to no-subscription, and updates were applied over SSH.
+
+**Node summary (redacted)**
+
+![Proxmox node summary](docs/screenshots/node-summary.png)
+
+**`pveversion`**
+```text
+root@<host>:~# pveversion
+pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)
+```
+
+**`pvesm status` (redacted)**
+```text
+root@<host>:~# pvesm status
+Name         Type     Status           Total (KiB)     Used (KiB)  Available (KiB)        %
+local         dir     active              71138456        5687892         61791200    8.00%
+local-lvm lvmthin     active             148443136              0        148443136    0.00%
+```
 
 ## Steps and status
 | # | Step | Date | Status |
@@ -25,8 +55,8 @@ This host is the base for every later part of the Secure and Private Setup serie
 | 5 | Set a static host IP after a read-only ping and ARP scan of the LAN found it unused and outside the likely DHCP pool | Nov 29, 2026 | Done |
 | 6 | Reserved the static IP in the router so DHCP never hands it out | Nov 29, 2026 | Done |
 | 7 | First login to the web UI on port 8006 | Nov 29, 2026 | Done |
-| 8 | Switched to the free no-subscription update repository | Nov 29, 2026 | Done |
-| 9 | Ran first updates | Nov 29, 2026 | Done |
+| 8 | Disabled the enterprise repos (pve-enterprise and ceph) and enabled the free no-subscription repository | Nov 29, 2026 | Done |
+| 9 | Ran `apt update` and `apt full-upgrade` over SSH | Nov 29, 2026 | Done |
 
 ## Key decisions
 | Decision | Choice | Reason |
@@ -54,8 +84,8 @@ This host is the base for every later part of the Secure and Private Setup serie
 ### 3. Booted the wrong device (GNU Hurd)
 - **Symptom:** On first boot the Beelink started from the wrong device and landed in a GNU Hurd environment where the USB keyboard did not work.
 - **Cause:** The firmware booted another device instead of the Proxmox USB stick.
-- **Fix:** Opened the one-time boot menu with F7 and picked the Proxmox USB stick, which started the installer.
-- **Prevention:** Use the F7 boot menu and pick the USB stick by name on the first boot, instead of relying on the default boot order.
+- **Fix:** Pressed F7 to enter the BIOS, went to Save & Exit, and used Boot Override to pick the Proxmox USB stick, which started the installer.
+- **Prevention:** On the first boot, use Boot Override and pick the USB stick by name instead of relying on the default boot order.
 
 ## Skills this demonstrates
 - **Linux and hypervisor admin:** installed and configured a headless Proxmox VE host.
