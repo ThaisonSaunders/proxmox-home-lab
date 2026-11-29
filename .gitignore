@@ -1,0 +1,53 @@
+# Secrets and credentials
+.env
+*.env
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+secrets/
+credentials/
+
+# Private notes and unredacted media (keep local only)
+private/
+*-raw.png
+*-unredacted.*
+*.raw.*
+
+# Proxmox backups, images and disks
+*.vma
+*.vma.zst
+*.vma.lzo
+*.vma.gz
+*.tar.zst
+*.iso
+*.qcow2
+*.img
+*.raw
+dump/
+
+# Terraform / Ansible
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+.vault_pass*
+*.retry
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*~
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
