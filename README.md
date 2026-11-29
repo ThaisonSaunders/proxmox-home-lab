@@ -1,6 +1,6 @@
 # Proxmox Home Lab: Part 0
 
-> **Status: Part 0 complete.** Private repo. Not published yet.
+> **Status: Part 0 complete.**
 > Part 0 (foundation) of the **Secure and Private Setup** series. No IP addresses, email addresses, credentials, or location details are stored in this repo.
 
 ## Overview
