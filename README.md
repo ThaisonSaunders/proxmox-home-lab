@@ -3,6 +3,8 @@
 > **Status: Part 0 complete.**
 > Part 0 (foundation) of the **Secure and Private Setup** series. No IP addresses, email addresses, credentials, or location details are stored in this repo.
 
+**Links:** [YouTube](https://www.youtube.com/@ThaisonSaunders) · [LinkedIn](https://www.linkedin.com/in/thaison-saunders) · [Medium](https://medium.com/@thaisonsaunders) · [Part 0 write-up on Medium](https://medium.com/@thaisonsaunders/secure-and-private-setup-part-0-installing-proxmox-ve-on-a-beelink-mini-pc-1aee49746599)
+
 ## Summary
 Built and documented a headless Proxmox VE 9.3 host on a 4-core, 8 GB mini PC. This write-up shows change planning (backup before wipe), installer integrity checks, static IP planning from a read-only LAN scan, and how I recorded failures and fixes. The host is the foundation for later DNS, VPN, and SIEM labs.
 
@@ -14,6 +16,10 @@ This host is the base for every later part of the Secure and Private Setup serie
 | Hardware | Beelink Mini S12, Intel N95 (4 cores), 8 GB RAM, 256 GB NVMe SSD |
 | Hypervisor | Proxmox VE 9.3-1, ext4 on LVM |
 | Management | Headless: web UI (port 8006) and SSH only |
+
+![Beelink Mini S12 used as the Proxmox host](docs/screenshots/beelink-mini-s12.jpg)
+
+*Beelink Mini S12 (Intel N95, 8 GB RAM, 256 GB NVMe) used as the Proxmox host.*
 
 ## Current host state
 ```mermaid
@@ -30,6 +36,10 @@ The host is a Beelink Mini S12 with 4 x Intel N95 (1 socket), 7.54 GiB RAM, and 
 **Node summary (redacted)**
 
 ![Proxmox node summary](docs/screenshots/node-summary.png)
+
+![Node summary close-up, hostname redacted](docs/screenshots/node-summary-closeup.png)
+
+*Close-up of the node summary after updates, with the hostname redacted.*
 
 **`pveversion`**
 ```text
@@ -57,6 +67,18 @@ local-lvm lvmthin     active             148443136              0        1484431
 | 7 | First login to the web UI on port 8006 | Nov 29, 2026 | Done |
 | 8 | Disabled the enterprise repos (pve-enterprise and ceph) and enabled the free no-subscription repository | Nov 29, 2026 | Done |
 | 9 | Ran `apt update` and `apt full-upgrade` over SSH | Nov 29, 2026 | Done |
+
+**Step 4: Installer summary (redacted)**
+
+![Proxmox VE installer summary with personal and network details redacted](docs/screenshots/installer-summary.jpg)
+
+*Proxmox VE 9.3-1 installer summary. Timezone, email, hostname, and network addresses are redacted.*
+
+**Step 8: APT repositories**
+
+![APT Repositories with enterprise repos disabled and no-subscription enabled](docs/screenshots/apt-repositories.png)
+
+*Enterprise repositories disabled; the free no-subscription repository enabled.*
 
 ## Key decisions
 | Decision | Choice | Reason |
