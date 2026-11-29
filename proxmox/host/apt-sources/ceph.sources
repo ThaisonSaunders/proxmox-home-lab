@@ -1,0 +1,7 @@
+# Disabled: Ceph enterprise repo (left enabled, it caused 401 Unauthorized on apt update). Ceph is not used.
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/ceph-tentacle
+Suites: trixie
+Components: enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+Enabled: no

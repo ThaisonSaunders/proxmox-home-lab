@@ -1,0 +1,6 @@
+# Enabled: free no-subscription repo (not recommended for production; fine for a home lab).
+Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
