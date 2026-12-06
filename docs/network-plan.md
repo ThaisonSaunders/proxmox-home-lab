@@ -10,9 +10,11 @@ flowchart LR
   GW --> PVE[Proxmox host<br/>Beelink Mini S12<br/>static IP]
   GW --> PC[Main PC]
   GW --> DEV[Phones, TVs, IoT]
-  PVE --> LXC1[Part 1: Pi-hole + Unbound LXC]
-  PVE --> VM1[Later: Wazuh]
+  PVE -.-> LXC1[Part 1: Pi-hole + Unbound LXC]
+  PVE -.-> VM1[Later: Wazuh]
 ```
+
+Solid lines are running today. Dotted lines are planned.
 
 ## Addressing
 
