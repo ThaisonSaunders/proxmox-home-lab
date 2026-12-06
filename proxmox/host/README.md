@@ -17,3 +17,6 @@ Storage (installer default, ext4 on LVM, 256 GB NVMe):
 | `local-lvm` | lvmthin | VM and container disks |
 
 To verify against a live host: `ls /etc/apt/sources.list.d/` and `cat` each file. Sanitize before committing (no hostnames, IPs or emails).
+
+A script that applies the same repo switch and `apt full-upgrade` is in [`scripts/post-install.sh`](../../scripts/post-install.sh). It has not been run on this host. Review it before use.
+
