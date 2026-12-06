@@ -116,6 +116,11 @@ local-lvm lvmthin     active             148443136              0        1484431
 - **Network operations:** ran a read-only ping and ARP scan, set a static IP outside DHCP, and added a DHCP reservation.
 - **Documentation:** kept dated steps, decisions with reasons, and a record of what broke.
 
+## In this repo
+- [docs/network-plan.md](docs/network-plan.md): addressing and DNS plan, placeholders only
+- [proxmox/host/](proxmox/host/): sanitized APT sources after the no-subscription switch
+- [scripts/post-install.sh](scripts/post-install.sh): automates the repo switch and `apt full-upgrade` for a fresh host. It has not been run on this host; the steps above were done by hand. Review it before use.
+
 ## Up next: Part 1, Pi-hole
 - Run Pi-hole in a container on Proxmox to block ads and trackers for the whole house.
 - Add encrypted upstream DNS (Unbound or DNS over HTTPS).
