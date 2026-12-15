@@ -47,6 +47,13 @@ Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 SRC
   echo "Added pve-no-subscription repo"
 else
+  # Present but switched off (Enabled: no) would leave the host with no working PVE repo
+  while IFS= read -r f; do
+    if [[ "$f" == *.sources ]] && grep -q '^Enabled: *no' "$f"; then
+      sed -i 's/^Enabled:.*/Enabled: yes/' "$f"
+      echo "Re-enabled pve-no-subscription in $f"
+    fi
+  done < <(grep -rlsF 'pve-no-subscription' "$SRC_DIR")
   echo "pve-no-subscription already present"
 fi
 
@@ -57,3 +64,60 @@ DEBIAN_FRONTEND=noninteractive apt -y full-upgrade
 echo
 echo "Done. Check: pveversion; pvesm status"
 echo "Reboot if a new kernel was installed (compare 'uname -r' with the newest pve kernel)."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
