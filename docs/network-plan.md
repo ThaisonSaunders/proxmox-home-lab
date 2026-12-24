@@ -11,7 +11,7 @@ flowchart LR
   GW --> PC[Main PC]
   GW --> DEV[Phones, TVs, IoT]
   PVE -.-> LXC1[Part 1: Pi-hole + Unbound LXC]
-  PVE -.-> VM1[Later: Wazuh]
+  PVE -.-> VM1[Later: Wazuh SIEM rebuild]
 ```
 
 Solid lines are running today. Dotted lines are planned.
@@ -25,7 +25,7 @@ Solid lines are running today. Dotted lines are planned.
 | Router DHCP pool | `<dhcp-start>` to `<dhcp-end>` | Confirm in the gateway UI |
 | Proxmox host | `<pve-host-ip>` | Static, outside the DHCP pool, plus a reservation |
 | Pi-hole LXC | `<pihole-ip>` | Static, outside the DHCP pool (Part 1) |
-| Wazuh | `<wazuh-ip>` | Later |
+| Wazuh | `<wazuh-ip>` | Later (migrating from prior Debian lab) |
 | DNS for clients | `<pihole-ip>` | After Part 1; fallback plan below |
 
 ## Reserved ranges (suggested)
