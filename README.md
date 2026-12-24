@@ -27,7 +27,7 @@ flowchart LR
     A["Internet"] --> B["Router"]
     B --> C["Proxmox VE 9.3 host"]
     C -.-> D["Part 1: Pi-hole (planned)"]
-    C -.-> E["Later: Wazuh SIEM (planned)"]
+    C -.-> E["Later: Wazuh SIEM (rebuilding on Proxmox)"]
 ```
 Solid lines are running today. Dotted lines are planned.
 
@@ -58,7 +58,7 @@ local-lvm lvmthin     active             148443136              0        1484431
 ## Steps and status
 | # | Step | Date | Status |
 |---|---|---|---|
-| 1 | Backed up and wiped the old Debian install (OpenClaw, Wazuh, Nexus removed) | Nov 14, 2026 | Done |
+| 1 | Backed up and wiped the prior Debian lab server (including earlier Wazuh SIEM deployment) to rebuild cleanly on Proxmox VE | Nov 14, 2026 | Done |
 | 2 | Downloaded the Proxmox VE ISO and verified its SHA256 hash | Nov 14 and Nov 29, 2026 | Done |
 | 3 | Flashed the ISO to a USB stick and verified the write by reading back the hash | Nov 29, 2026 | Done |
 | 4 | Installed Proxmox VE 9.3-1 on the Beelink (Terminal UI installer, ext4, whole NVMe disk) | Nov 29, 2026 | Done |
