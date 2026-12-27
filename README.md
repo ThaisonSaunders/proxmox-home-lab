@@ -3,7 +3,7 @@
 > **Status: Part 0 complete.**
 > Part 0 (foundation) of the **Secure and Private Setup** series. No IP addresses, email addresses, credentials, or location details are stored in this repo.
 
-**Links:** [YouTube](https://www.youtube.com/@ThaisonSaunders) · [LinkedIn](https://www.linkedin.com/in/thaison-saunders) · [Medium](https://medium.com/@thaisonsaunders) · [Part 0 write-up on Medium](https://medium.com/@thaisonsaunders/secure-and-private-setup-part-0-installing-proxmox-ve-on-a-beelink-mini-pc-1aee49746599)
+**Links:** [LinkedIn](https://www.linkedin.com/in/thaison-saunders) · [Medium](https://medium.com/@thaisonsaunders) · [Part 0 write-up on Medium](https://medium.com/@thaisonsaunders/secure-and-private-setup-part-0-installing-proxmox-ve-on-a-beelink-mini-pc-1aee49746599)
 
 ## Summary
 Built and documented a headless Proxmox VE 9.3 host on a 4-core, 8 GB mini PC. This write-up shows change planning (backup before wipe), installer integrity checks, static IP planning from a read-only LAN scan, and how I recorded failures and fixes. The host is the foundation for later DNS, VPN, and SIEM labs.
